@@ -67,7 +67,7 @@ def is_env_file_access(tool_name, tool_input):
             command = tool_input.get('command', '')
             # Pattern to detect .env file access (but allow .env.sample)
             env_patterns = [
-                r'\b\.env\b(?!\.sample)',  # .env but not .env.sample
+                r'\B\.env\b(?!\.sample)',  # .env but not .env.sample
                 r'cat\s+.*\.env\b(?!\.sample)',  # cat .env
                 r'echo\s+.*>\s*\.env\b(?!\.sample)',  # echo > .env
                 r'touch\s+.*\.env\b(?!\.sample)',  # touch .env
